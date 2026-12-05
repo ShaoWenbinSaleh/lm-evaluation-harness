@@ -102,6 +102,7 @@ def add_regex_pattern(regex_pattern):
             {
                 "name": "strict-match",
                 "filter": [
+                    {"function": "normalize_number_grouping_spaces"},
                     {
                         "function": "regex",
                         "regex_pattern": f"""{regex_pattern}""",
@@ -114,6 +115,7 @@ def add_regex_pattern(regex_pattern):
             {
                 "name": "flexible-extract",
                 "filter": [
+                    {"function": "normalize_number_grouping_spaces"},
                     {
                         "function": "regex",
                         "regex_pattern": """(-?[$0-9.,]{2,})|(-?[0-9]+)""",
